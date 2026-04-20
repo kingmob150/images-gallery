@@ -51,4 +51,27 @@
 
 ---
 
-If you want, configure MCP servers for web testing (e.g., Playwright) for this project — should I set that up?
+Additional repo-specific notes
+
+- API behavior: GET /new-image expects a required query parameter named `query` and proxies Unsplash's random-photo response as JSON. No retry/pagination or detailed error handling is implemented; callers should handle rate-limit and error cases. Example: curl "http://localhost:5050/new-image?query=cat"
+
+- Environment: the backend loads environment variables from api/.env.local (load_dotenv with dotenv_path="./.env.local"). Place UNSPLASH_KEY=your_key there and do NOT commit the file.
+
+- Running the backend:
+  - Using pipenv (recommended for dev):
+    cd api && pipenv install --dev
+    pipenv run python main.py
+  - Without pipenv: install requirements.txt into a venv and run python main.py
+
+- Docker examples:
+  - Build: docker build -t images-gallery-api ./api
+  - Run: docker run -p 5050:5050 --env-file api/.env.local images-gallery-api
+
+- Tests and linting:
+  - Frontend tests: cd frontend && npm test (watch). Run a single test file: npm test -- src/path/to/Your.test.js. Run by name: npm test -- -t "test name regex".
+  - Frontend lint: npm run lint; autofix: npm run lint-fix.
+  - Backend lint/format: pipenv run pylint main.py; pipenv run pycodestyle main.py; pipenv run black .
+
+- AI assistant / tooling files checked: CLAUDE.md, .cursorrules, CONVENTIONS.md, .windsurfrules, AGENTS.md, .clinerules — none present other than this file. Add any project-specific assistant docs here if created.
+
+Would you like configuring MCP servers for browser testing (Playwright) for this repository?  
